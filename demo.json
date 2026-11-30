@@ -1,0 +1,18 @@
+{
+  "answer": "以下为个人养老金税收优惠的简化测算示例。调整税率、缴费金额和缴费年数，结果会即时更新。假设全部缴费可按固定边际税率抵扣，不含投资收益与领取税费。",
+  "ui": {
+    "title": "个人养老金税收优惠测算",
+    "controls": [
+      {"id":"rate","label":"边际个税税率","type":"select","default":30,"options":[{"label":"10%","value":10},{"label":"20%","value":20},{"label":"25%","value":25},{"label":"30%","value":30},{"label":"35%","value":35},{"label":"45%","value":45}]},
+      {"id":"amount","label":"年度缴费","type":"slider","default":12000,"min":0,"max":12000,"step":500,"unit":"元"},
+      {"id":"years","label":"缴费年数","type":"number","default":25,"min":1,"max":50,"step":1,"unit":"年"}
+    ],
+    "metrics":[
+      {"label":"每年节省个税","expr":{"op":"div","args":[{"op":"mul","args":[{"ref":"amount"},{"ref":"rate"}]},100]},"unit":"元","decimals":0,"highlight":true},
+      {"label":"每年实际净支出","expr":{"op":"mul","args":[{"ref":"amount"},{"op":"sub","args":[1,{"op":"div","args":[{"ref":"rate"},100]}]}]},"unit":"元","decimals":0},
+      {"label":"累计节税","expr":{"op":"mul","args":[{"ref":"years"},{"op":"div","args":[{"op":"mul","args":[{"ref":"amount"},{"ref":"rate"}]},100]}]},"unit":"元","decimals":0},
+      {"label":"累计净投入","expr":{"op":"mul","args":[{"ref":"years"},{"op":"mul","args":[{"ref":"amount"},{"op":"sub","args":[1,{"op":"div","args":[{"ref":"rate"},100]}]}]}]},"unit":"元","decimals":0}
+    ],
+    "note":"仅演示固定边际税率、足额抵扣条件下的算术模型，不构成税务或投资建议。未考虑跨档税率、投资收益、领取税费。"
+  }
+}
