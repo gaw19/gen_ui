@@ -17,6 +17,8 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8000
 
 浏览器访问 http://127.0.0.1:8000 ，点击「离线体验 · 养老金测算」即可体验参数联动。此示例是明确标记的固定 JSON，不是实际模型生成。
 
+在 Multica 工作区中，也可从仓库目录执行 `"$MULTICA_CLI_PATH" env start web`。服务由工作区管理，实际访问地址会由命令输出，并显示在工单的 Environments 栏；无需固定使用 8000 端口。停止时执行 `"$MULTICA_CLI_PATH" env stop web`。
+
 ### 启用真实模型
 
 从 https://platform.deepseek.com/ 创建 API Key，停止正在运行的服务，在启动服务的同一终端中设置环境变量（不要将实际密钥写入源码、提交 Git 或发送给他人）：
